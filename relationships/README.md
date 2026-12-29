@@ -1,6 +1,6 @@
 # Relationship & Network Nurturer
 
-Flags relationship gaps and upcoming milestones with personalized check-in drafts.
+Rank overdue check-ins using contact cadence, importance and upcoming milestones. Respect do-not-contact preferences and prepare drafts for review.
 
 Flags 60-day gaps and upcoming milestones using recorded contact history. Drafts a personal check-in for review.
 
