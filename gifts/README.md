@@ -1,5 +1,7 @@
 # Gift & Occasion Concierge
 
+Matches upcoming occasions with saved gift ideas within budget.
+
 Finds occasions within 21 days and filters recorded gift ideas by budget, including their supplied purchase links.
 
 ## Run the example
