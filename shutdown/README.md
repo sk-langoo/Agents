@@ -1,6 +1,6 @@
 # Daily Shutdown
 
-Summarizes daily wins and proposes next-day carryovers.
+Review daily wins and select next-day carryovers within a time budget. Compare task value and effort to produce a feasible sign-off plan.
 
 Summarizes wins and proposes next-day carryovers with effort estimates and a sign-off checklist.
 
