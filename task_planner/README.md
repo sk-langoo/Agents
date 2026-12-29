@@ -1,6 +1,6 @@
 # Brain-Dump & Task Prioritization
 
-Categorizes captured tasks and proposes focus blocks around calendar commitments.
+Turn messy task captures into proposed focus blocks. The planner respects calendar conflicts, daily capacity and dependencies, and explains what remains in the backlog.
 
 **Capture the thought now. Decide when to do it later.** Drop short notes or audio recordings into an inbox. The planner estimates effort and fits tasks around your calendar. You review the Markdown plan and choose whether to import the proposed blocks.
 
