@@ -1,6 +1,6 @@
 # Learning & Flashcard Synthesizer
 
-Turns due learning cards into a daily question-and-answer review.
+Review due flashcards and record recall grades to propose new intervals. Save graded cards to a new workspace without overwriting the source.
 
 Surfaces due questions and answers from a saved card deck for a daily review.
 
