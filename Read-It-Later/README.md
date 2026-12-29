@@ -1,5 +1,7 @@
 # Read-It-Later Synthesis Agent
 
+Connects saved articles, newsletters and PDFs to project questions in a reading brief.
+
 Drop articles, newsletters, PDFs and links into one folder. Get a Markdown reading brief organized around the decisions on your desk. One source can matter to several projects.
 
 [Read the sample brief](example/briefing.md) · [Edit the project profile](example/projects.json) · [Inspect the agent](agent.py)
