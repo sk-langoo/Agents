@@ -1,5 +1,7 @@
 # Rebate Investigation Agent
 
+Investigates fictional customer rebates using spreadsheet-backed evidence.
+
 A Python portfolio project that investigates synthetic customer rebates. The
 OpenAI Agents SDK helps interpret a question, select read-only evidence tools,
 and return a structured answer. A separate deterministic service applies
