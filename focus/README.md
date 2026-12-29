@@ -1,5 +1,7 @@
 # Deep-Work Gatekeeper
 
+Prepares focus status and reply suggestions while identifying urgent messages.
+
 Creates focus status and reply suggestions and separates urgent messages. Supply calendar blocks and messages as JSON.
 
 ## Run the example
