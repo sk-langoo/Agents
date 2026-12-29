@@ -1,6 +1,6 @@
 # Read-It-Later Synthesis Agent
 
-Connects saved articles, newsletters and PDFs to project questions in a reading brief.
+Connect saved articles, newsletters and PDFs to project questions. Review cited excerpts, missing topics and cross-project sources in a local reading brief.
 
 Drop articles, newsletters, PDFs and links into one folder. Get a Markdown reading brief organized around the decisions on your desk. One source can matter to several projects.
 
