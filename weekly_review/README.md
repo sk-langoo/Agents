@@ -1,6 +1,6 @@
 # Weekly Review & Habit Coach
 
-Compares calendar time and completed milestones with quarterly goals.
+Compare completed milestones and calendar time with quarterly goals. Review goal trajectory and choose three adjustments for the coming week.
 
 **Did this week move the quarter forward?** Compare the milestones you finished with the time you scheduled. A full calendar and a productive week can tell different stories.
 
