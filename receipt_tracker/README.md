@@ -1,5 +1,7 @@
 # Personal Finance & Receipt Tracker
 
+Extracts receipt details into a workbook and flags possible duplicates and subscription increases.
+
 **Start with the two transactions that deserve attention.** A fictional subscription increases from USD 10 to USD 12. A second message reports the same USD 12 charge on the same date. Open the Review sheet to investigate both.
 
 ## Generate the sample workbook
