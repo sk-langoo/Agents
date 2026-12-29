@@ -1,6 +1,6 @@
 # Package & Return Deadline Tracker
 
-Calculates return deadlines and surfaces items approaching the five-day warning window.
+Calculate return deadlines and shipping handoff dates from supplied policies. Account for business days and holidays when specified.
 
 Calculates deadlines from delivery dates and supplied return windows. Surfaces five-day warnings and portal links.
 
