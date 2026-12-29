@@ -1,5 +1,7 @@
 # Brain-Dump & Task Prioritization
 
+Categorizes captured tasks and proposes focus blocks around calendar commitments.
+
 **Capture the thought now. Decide when to do it later.** Drop short notes or audio recordings into an inbox. The planner estimates effort and fits tasks around your calendar. You review the Markdown plan and choose whether to import the proposed blocks.
 
 ## Try a busy Monday
