@@ -1,6 +1,6 @@
 # Deep-Work Gatekeeper
 
-Prepares focus status and reply suggestions while identifying urgent messages.
+Merge overlapping focus blocks and separate urgent messages from queued work. Review proposed status, reply and escalation guidance before applying it.
 
 Creates focus status and reply suggestions and separates urgent messages. Supply calendar blocks and messages as JSON.
 
