@@ -1,0 +1,10 @@
+{
+  "orders": [
+    {
+      "item": "Headphones",
+      "delivered": "2026-12-06",
+      "window_days": 30,
+      "portal": "https://example.com/returns"
+    }
+  ]
+}

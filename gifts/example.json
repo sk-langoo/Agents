@@ -1,0 +1,16 @@
+{
+  "occasions": [
+    {
+      "name": "Maya birthday",
+      "date": "2027-01-15",
+      "budget": 50,
+      "ideas": [
+        {
+          "name": "Book",
+          "price": 20,
+          "url": "https://example.com/book"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "decisions": [
+    {
+      "choice": "Pilot rollout",
+      "date": "2027-01-01",
+      "reason": "Limit risk",
+      "prediction": "Fewer delays",
+      "assumption": "Teams adopt it"
+    }
+  ]
+}

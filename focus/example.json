@@ -1,0 +1,15 @@
+{
+  "blocks": [
+    {
+      "start": "09:00",
+      "end": "11:00"
+    }
+  ],
+  "urgent_channel": "phone",
+  "messages": [
+    {
+      "text": "Review draft",
+      "urgent": false
+    }
+  ]
+}

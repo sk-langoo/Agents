@@ -1,0 +1,20 @@
+{
+  "pantry": {
+    "rice": 2
+  },
+  "away": [
+    "2027-01-03"
+  ],
+  "recipes": [
+    {
+      "name": "Rice bowl",
+      "ingredients": {
+        "rice": 1,
+        "beans": 1
+      }
+    }
+  ],
+  "aisles": {
+    "beans": "Canned"
+  }
+}

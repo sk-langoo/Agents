@@ -1,0 +1,12 @@
+{
+  "wins": [
+    "Finished pilot"
+  ],
+  "tasks": [
+    {
+      "title": "Review feedback",
+      "minutes": 30,
+      "done": false
+    }
+  ]
+}

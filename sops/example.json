@@ -1,0 +1,13 @@
+{
+  "task": "Publish report",
+  "steps": [
+    {
+      "action": "Check inputs",
+      "owner": "Analyst",
+      "check": "Totals match"
+    },
+    {
+      "action": "Send for review"
+    }
+  ]
+}

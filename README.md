@@ -4,6 +4,17 @@ Small, practical AI-agent projects with synthetic data and reproducible local de
 
 ## Projects
 
+- [Relationship & Network Nurturer](relationships/) — Flags 60-day gaps and upcoming milestones using recorded contact history. Drafts a personal check-in for review.
+- [Decision Journal & Devil’s Advocate](decisions/) — Records rationale, predictions and assumptions. Produces a counterquestion and a review date approximately six months later.
+- [Smart Meal Planner](meals/) — Plans seven days around supplied away dates, consumes pantry quantities and groups missing ingredients by aisle.
+- [Deep-Work Gatekeeper](focus/) — Creates focus status and reply suggestions and separates urgent messages. Supply calendar blocks and messages as JSON.
+- [Personal SOP Builder](sops/) — Converts ordered checklist steps into an operating procedure with owners and verification checks.
+- [Gift & Occasion Concierge](gifts/) — Finds occasions within 21 days and filters recorded gift ideas by budget, including their supplied purchase links.
+- [Learning & Flashcard Synthesizer](cards/) — Surfaces due questions and answers from a saved card deck for a daily review.
+- [Package & Return Deadline Tracker](returns/) — Calculates deadlines from delivery dates and supplied return windows. Surfaces five-day warnings and portal links.
+- [Project Pre-Mortem](premortem/) — Checks ownership, stakeholders, date order and dependency timing to produce a kickoff risk checklist.
+- [Daily Shutdown](shutdown/) — Summarizes wins and proposes next-day carryovers with effort estimates and a sign-off checklist.
+
 | Agent | Input | What you get |
 |---|---|---|
 | [Weekly Review & Habit Coach](weekly_review/) | Goals, completed tasks, calendar and journal | Friday progress review and three actions |

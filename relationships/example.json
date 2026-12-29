@@ -1,0 +1,15 @@
+{
+  "people": [
+    {
+      "name": "Maya",
+      "last_contact": "2026-10-01",
+      "topic": "the pilot",
+      "milestones": [
+        {
+          "date": "2027-01-05",
+          "label": "New role"
+        }
+      ]
+    }
+  ]
+}
