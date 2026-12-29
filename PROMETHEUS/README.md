@@ -1,5 +1,7 @@
 # Prometheus | Manufacturing decision tools
 
+Evaluates constrained manufacturing applications against versioned tests and sandbox release gates.
+
 **What happens when a supplier promises the same quantity three days later?** A planner still has 500 units allocated to a critical order. Only 150 will now arrive by the deadline. Prometheus lets the planner see the difference before deciding which delivery to expedite.
 
 This local prototype explores a second question. Can teams build small operational tools cheaply enough to justify them, while still requiring evidence that each tool works? Prometheus pairs a restricted application language with versioned tests and 16 mandatory checks for sandbox release.
