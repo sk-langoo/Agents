@@ -1,0 +1,10 @@
+{
+  "Supplier reliability": {
+    "question": "Which signals should trigger a planner review before a delivery slips?",
+    "keywords": ["lead time", "supplier", "delivery window"]
+  },
+  "Factory capacity": {
+    "question": "How much recovery time should we leave in the production plan?",
+    "keywords": ["downtime", "buffer", "maintenance"]
+  }
+}
