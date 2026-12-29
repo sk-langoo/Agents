@@ -1,5 +1,7 @@
 # Personal SOP Builder
 
+Turns ordered task steps into procedures with owners and verification checks.
+
 Converts ordered checklist steps into an operating procedure with owners and verification checks.
 
 ## Run the example
