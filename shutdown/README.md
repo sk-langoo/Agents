@@ -1,5 +1,7 @@
 # Daily Shutdown
 
+Summarizes daily wins and proposes next-day carryovers.
+
 Summarizes wins and proposes next-day carryovers with effort estimates and a sign-off checklist.
 
 ## Run the example
