@@ -45,6 +45,8 @@ def coach(root, now, demo):
             issues.append(name + ' · ' + ref)
             continue
         remaining = (due - now.date()).days
+        if remaining < 0:
+            issues.append(f'{name} · {ref} · Verify whether the date has changed')
         label = 'Past date' if remaining < 0 else 'Review now' if remaining <= 14 else 'Upcoming'
         title = f'{name} · {ref} · {kind} · {due}'
         alert = due - timedelta(days=14)

@@ -25,3 +25,7 @@ The agent normalizes common bullet markers outside fenced code and assigns up to
 Source notes remain untouched. Removed inputs drop out of the index, though their older generated copies remain on disk. Matching uses vocabulary, so synonyms and very short terms can be missed. Large vaults require more time because polling rescans the collection.
 
 [Organizer](__main__.py) · [Ranking](../fieldwork.py) · [Preservation tests](../test_fieldwork.py)
+
+## Additional review controls
+
+The linked copies flag notes whose generated tags have no shared vocabulary elsewhere in the vault.

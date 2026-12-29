@@ -25,3 +25,7 @@ This version uses structured input. Connectors for live calendars, inboxes, mess
 ~~~sh
 python3 -m unittest -v test_personal_agents
 ~~~
+
+## Additional review controls
+
+Due cards are ordered by due date and capped with daily_limit (default 10). The report counts the full due queue.

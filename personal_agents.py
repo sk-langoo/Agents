@@ -11,13 +11,17 @@ def days(value, today):
 
 
 def relationships(data, today):
+    ranked = []
     for person in data['people']:
         age = -days(person['last_contact'], today)
-        if age >= 60:
-            yield f"{person['name']} · {age} days since contact. Draft: Hi {person['name']}, how did {person['topic']} turn out?"
-        for milestone in person.get('milestones', []):
-            if 0 <= days(milestone['date'], today) <= 14:
-                yield f"{person['name']} · {milestone['label']} on {milestone['date']}. Consider a personal note."
+        events = [m for m in person.get('milestones', []) if 0 <= days(m['date'], today) <= 14]
+        if age < 60 and not events:
+            continue
+        priority = age + 20 * len(events) + 10 * person.get('importance', 1)
+        ranked.append((priority, person, age, events))
+    for _, person, age, events in sorted(ranked, key=lambda x: -x[0]):
+        context = ', '.join(m['label'] + ' on ' + m['date'] for m in events)
+        yield f"{person['name']} · {age} days since contact · {context or 'Follow-up due'}. Draft: Hi {person['name']}, how did {person['topic']} turn out?"
 
 
 def decisions(data, today):
@@ -25,23 +29,31 @@ def decisions(data, today):
         review = date.fromisoformat(item['date']) + timedelta(days=183)
         yield f"{item['choice']} — rationale: {item['reason']}. Expected: {item['prediction']}. Review on {review}."
         yield 'Challenge the assumption: ' + item['assumption'] + '. What evidence would disprove it?'
+        for alternative in item.get('alternatives', []):
+            yield 'Alternative to compare — ' + alternative
+        for risk in item.get('risks', []):
+            yield 'Pre-mortem risk — ' + risk
         if review <= today:
-            yield 'Review due — record the actual outcome and compare it with the prediction.'
+            yield 'Outcome comparison — ' + str(item.get('actual', 'Record actual outcome and compare with prediction.'))
 
 
 def meals(data, today):
     pantry = dict(data['pantry'])
-    shopping = {}
+    shopping, previous = {}, None
     for offset in range(7):
         day = today + timedelta(days=offset)
         if day.isoformat() in data['away']:
             yield f'{day} · Away'
             continue
-        recipe = min(data['recipes'], key=lambda r: sum(max(0, n-pantry.get(k,0)) for k,n in r['ingredients'].items()))
-        yield f"{day} · {recipe['name']}"
+        def cost(recipe):
+            missing = sum(max(0,n-pantry.get(k,0)) for k,n in recipe['ingredients'].items())
+            return (missing + (3 if recipe['name'] == previous else 0), recipe['name'])
+        recipe = min(data['recipes'], key=cost)
+        previous = recipe['name']
+        yield f"{day} · {previous} · pantry-aware selection"
         for key, amount in recipe['ingredients'].items():
-            used = min(pantry.get(key, 0), amount)
-            pantry[key] = pantry.get(key, 0)-used
+            used = min(pantry.get(key,0), amount)
+            pantry[key] = pantry.get(key,0)-used
             if amount > used:
                 shopping[key] = shopping.get(key,0)+amount-used
     for key in sorted(shopping, key=lambda k:(data['aisles'].get(k,'Other'),k)):
@@ -49,35 +61,47 @@ def meals(data, today):
 
 
 def focus(data, today):
-    for block in data['blocks']:
-        yield f"Focus {block['start']} to {block['end']} — proposed status: Focus time. Reply draft: I return at {block['end']}. Urgent requests can use {data['urgent_channel']}."
+    from datetime import datetime
+    def instant(value):
+        return datetime.fromisoformat(today.isoformat() + 'T' + value if len(value) == 5 else value)
+    blocks = sorted((instant(b['start']), instant(b['end'])) for b in data['blocks'])
+    for start, end in blocks:
+        if end <= start:
+            yield f'Invalid focus interval {start} — correct before activation.'
+            continue
+        yield f"Focus {start} to {end} — proposed status: Focus time. Reply draft: I return at {end}. Urgent requests can use {data['urgent_channel']}."
     for message in data['messages']:
         yield ('Review immediately' if message.get('urgent') else 'Queue for after focus') + ' · ' + message['text']
+    for (_, end), (start, _) in zip(blocks, blocks[1:]):
+        if start < end:
+            yield 'Overlapping focus blocks — merge before enabling status.'
 
 
 def sops(data, today):
     yield '# ' + data['task']
     for i, step in enumerate(data['steps'], 1):
         yield f"{i}. {step['action']} | Owner: {step.get('owner','Confirm')} | Check: {step.get('check','Confirm result')}"
+        if step.get('failure'):
+            yield f"Exception at step {i} — {step['failure']}"
     yield 'Escalate missing access or failed checks to the process owner.'
 
 
 def gifts(data, today):
-    for occasion in data['occasions']:
+    for occasion in sorted(data['occasions'], key=lambda o:o['date']):
         if 0 <= days(occasion['date'], today) <= 21:
             yield f"{occasion['name']} · {occasion['date']}"
-            for gift in sorted(occasion['ideas'], key=lambda x:x['price']):
-                if gift['price'] <= occasion['budget']:
-                    yield f"{gift['name']} · ${gift['price']} · {gift['url']}"
-                    if sorted(occasion['ideas'], key=lambda x:x['price']).index(gift) >= 2:
-                        break
+            eligible = [g for g in occasion['ideas'] if g['price'] <= occasion['budget'] and g.get('available', True)]
+            for gift in sorted(eligible, key=lambda x:(-len(x.get('tags',[])), x['price']))[:3]:
+                yield f"{gift['name']} · ${gift['price']} · {gift['url']} · fit: {', '.join(gift.get('tags',[])) or 'Confirm preference'}"
+            if not eligible:
+                yield 'No available ideas within budget — collect another hint.'
 
 
 def cards(data, today):
-    for card in data['cards']:
-        if days(card['due'], today) <= 0:
-            yield f"Q {card['id']} · {card['question']} | Answer: {card['answer']}"
-    yield 'After review, update the card due date and interval in the source.'
+    due = sorted((c for c in data['cards'] if days(c['due'],today) <= 0), key=lambda c:c['due'])
+    for card in due[:data.get('daily_limit', 10)]:
+        yield f"Q {card['id']} · {card['question']} | Answer: {card['answer']}"
+    yield f'{len(due)} cards due. After review, update each due date and interval.'
 
 
 def returns(data, today):
@@ -88,11 +112,25 @@ def returns(data, today):
         end = date.fromisoformat(order['delivered']) + timedelta(days=order['window_days'])
         left = (end-today).days
         if left <= 5:
-            yield f"{order['item']} · deadline {end} · {left} days left · {order['portal']} | Verify policy before returning"
+            label = 'Expired' if left < 0 else 'Due today' if left == 0 else 'Action needed'
+            yield f"{order['item']} · {label} · deadline {end} · {left} days left · {order['portal']} | Verify policy before returning"
 
 
 def premortem(data, today):
     tasks = {t['id']: t for t in data['tasks']}
+    def cycle(key, visiting, visited):
+        if key in visiting:
+            return True
+        if key in visited or key not in tasks:
+            return False
+        visiting.add(key)
+        found = any(cycle(d, visiting, visited) for d in tasks[key].get('depends', []))
+        visiting.remove(key)
+        visited.add(key)
+        return found
+    visited = set()
+    if any(cycle(k,set(),visited) for k in tasks):
+        yield 'High risk · Dependency cycle detected. Break the cycle before scheduling.'
     for key, task in tasks.items():
         if not task.get('owner'):
             yield f'{key} · Assign an owner before kickoff.'
@@ -110,9 +148,15 @@ def premortem(data, today):
 def shutdown(data, today):
     yield 'Wins — ' + ', '.join(data['wins'])
     tomorrow = today + timedelta(days=1)
-    for task in data['tasks']:
-        if not task['done']:
-            yield f"Proposed {tomorrow} · {task['title']} · {task['minutes']} min"
+    remaining = sorted((t for t in data['tasks'] if not t['done']), key=lambda t:t.get('priority', 99))
+    budget = data.get('tomorrow_minutes', 240)
+    for task in remaining:
+        minutes = task['minutes']
+        if minutes <= budget:
+            yield f"Proposed {tomorrow} · {task['title']} · {minutes} min"
+            budget -= minutes
+        else:
+            yield f"Backlog · {task['title']} · exceeds remaining focus budget"
     yield 'Review open tabs before closing them. Save unfinished work.'
     yield 'Log one win from today before signing off.'
 
@@ -126,8 +170,12 @@ def main():
     parser.add_argument('input', type=Path)
     parser.add_argument('--date', type=date.fromisoformat, default=date.today())
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--feedback', type=Path, help='JSON file of reviewed report lines to suppress')
     args = parser.parse_args()
     rows = list(AGENTS[args.agent](json.loads(args.input.read_text()), args.date))
+    if args.feedback:
+        reviewed = set(json.loads(args.feedback.read_text()))
+        rows = [row for row in rows if row not in reviewed]
     report = '# ' + args.agent.replace('_',' ').title() + '\n\n' + '\n'.join('- '+r for r in rows) + '\n'
     if args.output:
         args.output.write_text(report)

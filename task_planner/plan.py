@@ -51,7 +51,14 @@ def schedule(folder, now, demo):
     cal.add('version', '2.0')
     report = ['# Focus plan', '', 'Times in ' + str(zone), '']
     tasks = dict.fromkeys(t.strip() for t in capture(folder) if t.strip())
-    for task in sorted(tasks, key=lambda t: classify(t)[0]):
+    from review_tools import effort_budget
+    ranked = [dict(text=t, priority=classify(t)[0], minutes=classify(t)[2]) for t in tasks]
+    budget = int(__import__('os').getenv('FOCUS_MINUTES', '240'))
+    selected, deferred, remaining = effort_budget(ranked, budget)
+    report.append(f'Daily focus budget: {budget} min · {remaining} min unallocated in selection')
+    for row in deferred:
+        report.append(f"- **Backlog** · daily budget · {row['minutes']} min — {row['text']}")
+    for task in [r['text'] for r in selected]:
         priority, group, minutes = classify(task)
         length = timedelta(minutes=minutes)
         slot = 'Backlog'

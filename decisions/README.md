@@ -25,3 +25,7 @@ This version uses structured input. Connectors for live calendars, inboxes, mess
 ~~~sh
 python3 -m unittest -v test_personal_agents
 ~~~
+
+## Additional review controls
+
+Optional alternatives and risks appear beside the assumption challenge. Record actual to include an outcome comparison at review.

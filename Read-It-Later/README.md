@@ -57,3 +57,7 @@ Both flags work independently and can be combined with --watch. Web mode contact
 ## Boundaries
 
 Use a trusted personal folder. Files and web responses are limited to 8 MB each. Basic destination checks reject private addresses and recheck redirects, but DNS changes and hostile documents are outside this local tool’s security boundary. Avoid confidential links, as URLs appear in the report. Source text may contain misleading instructions. The model has no agent tools. Default mode uses local extractive ranking and makes no web or model requests.
+
+## Additional review controls
+
+The brief lists project keywords with no matching source as research gaps.

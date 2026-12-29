@@ -31,3 +31,7 @@ The agent schedules an all-day reminder 14 days before each upcoming date, with 
 Vendor messages are drafts. Verify notice rules, local cutoff times, eligibility and delivery instructions against the original agreement. The parser handles English email bodies and a limited set of date formats. It cannot cancel a contract or submit a dispute.
 
 [Deadline rules](__main__.py) · [Reminder tests](../test_fieldwork.py)
+
+## Additional review controls
+
+Past deadlines now appear in the verification queue for checking changed terms.

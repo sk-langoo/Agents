@@ -33,3 +33,7 @@ Create private/trip/mail/ and [trip.json](example/trip.json) with your transit d
 Review and import transit.ics into a separate calendar. Replace it after schedule changes. Transit time is a configurable allowance. Check the carrier for authoritative updates.
 
 [Implementation](__main__.py) · [Cancellation and outage tests](../test_fieldwork.py)
+
+## Additional review controls
+
+The itinerary flags overlapping transit holds for review.

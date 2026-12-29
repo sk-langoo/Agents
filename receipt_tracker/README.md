@@ -39,3 +39,7 @@ See [mailbox setup and privacy](../PRODUCTIVITY.md). Keep the process running fo
 Possible duplicates share vendor, date, currency and amount across separate charge messages. Subscription increases compare successive recognized subscription charges for a vendor in the same currency. Multiple plans from one vendor, billing cycles or taxes can cause false positives. Invoices and refunds are labeled separately and excluded from charge comparisons. This tool does not reconcile bank balances. Review the original email before acting. Attachments and scanned images are outside the parser.
 
 [Repeat-scan and currency tests](../test_productivity.py)
+
+## Additional review controls
+
+The workbook includes a Price trends sheet comparing successive subscription charges by vendor and currency.

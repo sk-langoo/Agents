@@ -28,3 +28,7 @@ Run **python -m weekly_review private/week --watch 900** with AGENT_TZ set to re
 The seven-day window includes today through the current time and six prior local dates. Quarterly progress resets at the calendar quarter boundary. The first matching goal receives each event. Concurrent categories share elapsed time equally. All-day, cancelled and transparent events are excluded. Calendar time is a proxy for effort. The coach ranks unfinished goals by hours below plan, then fills remaining suggestions with review habits.
 
 [Inspect the logic](__main__.py) · [Overlap and date tests](../test_fieldwork.py)
+
+## Additional review controls
+
+The review shows signed hours above or below each goal’s weekly plan.

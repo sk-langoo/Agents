@@ -91,6 +91,10 @@ def plan(root, now, demo):
         timeline.append((start, f'{start.isoformat()} · {kind} · {name} · {place} · {ref}{detail}'))
         if minutes:
             holds.append((ref, 'Transit to ' + name, start - timedelta(minutes=minutes), start))
+    from review_tools import time_conflicts
+    intervals = [dict(id=key, start=a, end=b) for key, _, a, b in holds if isinstance(a, datetime)]
+    for a,b in time_conflicts(intervals):
+        issues.append(f'Transit overlap · {a} and {b}')
     lines = ['# Itinerary', *[v for _, v in sorted(timeline)], '## Packing', *sorted(pack), '## Check manually', *issues]
     save(root, 'trip.md', '\n\n'.join(lines) + '\n')
     save(root, 'transit.ics', calendar(holds))

@@ -38,6 +38,9 @@ def review(root, now, demo):
                       'Completed this week — ' + (' / '.join(week) or 'None recorded')])
         if len(tasks) < goal['target']:
             gaps.append((goal['hours'] - totals[name], name, goal['next']))
+    lines.append('## Capacity balance')
+    for name, goal in goals.items():
+        lines.append(f'{name} · {totals[name] - goal["hours"]:+.1f} hours versus plan')
     lines.append('## Journal')
     for file in sorted((root / 'journal').glob('*.md')):
         if str(start.date()) <= file.stem <= str(now.date()):

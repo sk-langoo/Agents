@@ -76,6 +76,10 @@ def track(folder, now, demo):
             if row:
                 db.execute('INSERT OR IGNORE INTO entries VALUES(?,?,?,?,?,?,?,?)', row)
         rows = list(review(db.execute('SELECT * FROM entries ORDER BY day, id')))
+    from review_tools import price_changes
+    subscription_rows = [dict(date=r[0], vendor=r[1], currency=r[4], amount=r[5])
+                         for r in rows if r[2] == 'Charge' and r[3] == 'Subscriptions' and r[5] is not None]
+    changes = price_changes(subscription_rows)
     book = Workbook()
     book.remove(book.active)
     for title in ('Review', 'Ledger'):
@@ -96,6 +100,12 @@ def track(folder, now, demo):
             cell.fill = PatternFill('solid', fgColor='153854')
         sheet.freeze_panes = 'C2'
         sheet.auto_filter.ref = sheet.dimensions
+    trends = book.create_sheet('Price trends')
+    trends.append(['Vendor', 'Currency', 'Previous', 'Current', 'Increase'])
+    for (vendor, currency), before, after, delta in changes:
+        trends.append([vendor, currency, float(before), float(after), float(delta)])
+    for column in 'ABCDE':
+        trends.column_dimensions[column].width = 22
     temp = folder / 'ledger.tmp.xlsx'
     book.save(temp)
     temp.replace(folder / 'ledger.xlsx')

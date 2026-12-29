@@ -25,3 +25,7 @@ This version uses structured input. Connectors for live calendars, inboxes, mess
 ~~~sh
 python3 -m unittest -v test_personal_agents
 ~~~
+
+## Additional review controls
+
+Carryovers respect tomorrow_minutes and priority. Tasks exceeding the budget remain in the backlog.

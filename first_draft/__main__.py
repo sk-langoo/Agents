@@ -38,6 +38,9 @@ def draft(root, now, demo):
         doc += [f'## {i}. {heading}', lead, *evidence, '**Decision owner / deadline** — [confirm]']
         slides += ['---', '## ' + heading, '- ' + point, 'Presenter notes — ' + evidence[0].removeprefix('> '),
                    'Ask the room which assumption could change this decision.']
+    from review_tools import evidence_gaps
+    gaps = [point for point, sources in evidence_gaps(points, records) if not sources]
+    doc += ['## Evidence to collect', *['- ' + point for point in gaps]] if gaps else ['## Evidence coverage', 'All sections have vocabulary matches. Verify relevance.']
     save(root, 'memo.md', '\n\n'.join(doc) + '\n')
     save(root, 'slides.md', '\n\n'.join(slides) + '\n')
 

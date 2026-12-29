@@ -161,6 +161,9 @@ def brief(folder, projects, web=False, model=None):
         if not ranked:
             output.append('No matching sources yet.')
             continue
+        missing = sorted(set(terms) - set().union(*(hits for _,hits,_ in ranked)))
+        if missing:
+            output.append('Research gaps — ' + ', '.join(missing))
         common = Counter(t for _, hits, _ in ranked for t in hits)
         for term in sorted(common):
             if common[term] > 1:

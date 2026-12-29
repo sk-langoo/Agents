@@ -33,3 +33,7 @@ Save messages as UTF-8 .txt files. Separate tasks with newlines, punctuation or 
 [Scheduling rules](plan.py) rank urgent or today first, then tomorrow, then remaining tasks. Those words express priority, not strict deadlines. Work, Personal, Errands and Someday are keyword categories. Unspecified durations default to 15, 30 or 60 minutes. Tasks are placed whole at the earliest free quarter hour between 09:00 and 17:00 on weekdays over seven calendar days. Someday and oversized tasks stay unscheduled. The plan is rebuilt on each scan. Check ambiguous text and estimates before importing.
 
 [Example calendar](example/calendar.ics) · [Conflict tests](../test_productivity.py)
+
+## Additional review controls
+
+FOCUS_MINUTES sets the daily selection budget (default 240). Deferred tasks remain in the backlog.

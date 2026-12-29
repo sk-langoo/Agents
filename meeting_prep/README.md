@@ -39,3 +39,7 @@ Replace MY_DOMAIN with your exact internal email domain. Add exported messages t
 The brief filename identifies the event UID and start time. Existing files suppress repeat sends. Rescheduling creates a new occurrence. Deleting the file permits regeneration and can resend email. Delivery and disk writes are separate operations, so a crash between them can cause a repeat. Start with local delivery and inspect the output before enabling SMTP.
 
 [Example calendar](example/calendar.ics) · [Example notes](example/notes/pilot.md) · [Tests](../test_productivity.py)
+
+## Additional review controls
+
+Questions found in matching notes and emails now inform the closing ask.

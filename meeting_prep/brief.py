@@ -95,6 +95,10 @@ def prepare(folder, now, demo):
                 'Notes — ' + (' / '.join(notes[:2]) or 'No matching notes'),
                 'Recent headline — ' + news,
                 'Ask — ' + str(event.get('description') or 'What decision and next step should we agree on?')[:220]]
+        from review_tools import meeting_questions
+        questions = meeting_questions(notes + [body for _, _, body in history])
+        if questions:
+            rows[-1] = 'Ask — ' + ' / '.join(questions)
         body = '# ' + ' '.join(str(event.get('summary', 'Meeting')).split()) + f' · {start:%H:%M %Z}\n\n'
         body += ''.join('- ' + ' '.join(row.split()) + '\n' for row in rows)
         if not demo and os.getenv('SMTP_HOST'):

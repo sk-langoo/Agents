@@ -18,7 +18,11 @@ def organize(root, now, demo):
             if line.lstrip().startswith(('~~~', chr(96)*3)):
                 fenced = not fenced
             body.append(line if fenced else re.sub(r'^(\s*)[•*+–-]\s+', r'\1- ', line))
+        from review_tools import tag_quality
+        common_tags = [tag for tag, count in tag_quality(tags.split(), [list(words(v)) for _,v in records]) if count > 1]
         output = ['\n'.join(body), tags, '## Related ideas']
+        if not common_tags:
+            output.append('Review tags — no shared vocabulary in the current vault.')
         for _, path, text, terms in links:
             excerpt = next((s for s in text.splitlines() if words(s).keys() & set(terms)), '')
             output.append(f'- [[{path[:-3]}]] · {", ".join(terms[:4])}\n  > {excerpt[:170]}')

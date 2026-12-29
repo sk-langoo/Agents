@@ -24,3 +24,7 @@ Run **python -m first_draft private/draft** after setting AGENT_TZ. Copy drafts 
 The summary uses the opening points. Each section retrieves up to two paragraphs by vocabulary overlap and cites the filename and paragraph number. Review excerpts in context. This is a template-based first pass with slide talking points. It produces Markdown rather than a finished PowerPoint file.
 
 [Builder](__main__.py) · [Retrieval](../fieldwork.py) · [Citation tests](../test_fieldwork.py)
+
+## Additional review controls
+
+The memo now includes an evidence coverage section listing points without matching background vocabulary.
