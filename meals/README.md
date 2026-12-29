@@ -1,6 +1,6 @@
 # Smart Meal Planner
 
-Plans a week of meals around pantry inventory and away dates, with an aisle-sorted shopping list.
+Plan a week of meals around away dates, pantry stock and ingredient exclusions. Review the proposed menu and aisle-grouped shopping needs.
 
 Plans seven days around supplied away dates, consumes pantry quantities and groups missing ingredients by aisle.
 
