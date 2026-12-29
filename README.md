@@ -43,3 +43,11 @@ Each project README includes setup instructions and scope. The examples use fict
 All sample customer and transaction data is fictional. This repository is for learning and demonstration, not production financial decisions.
 
 Licensed under the MIT License; see [LICENSE](LICENSE). 
+
+## Verification
+
+[Agent verification](.github/workflows/agent-verification.yml) runs Python unit and adapter-contract tests, Read-It-Later tests, calendar TypeScript checks and tests, and rebate tests on GitHub Actions. It runs on pushes to main and pull requests.
+
+[Public integration smoke](.github/workflows/public-integration-smoke.yml) calls Open-Meteo with public coordinates on pushes to main or on manual dispatch. It checks the live response through the travel agent's forecast adapter. Provider outages can fail this separate check.
+
+The email and flight adapter tests use simulated responses. Private IMAP, SMTP, Google Calendar, Aviationstack and local Ollama connections require your own configuration and are not verified against your accounts by CI. Never commit credentials or personal mail to the repository. Configure and verify those connections separately in a trusted environment.
