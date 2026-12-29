@@ -1,6 +1,6 @@
 # Project Pre-Mortem
 
-Checks project plans for missing owners, stakeholders and conflicting dependencies.
+Inspect project dependencies for cycles, missing owners and schedule delays. Estimate earliest finish and available float to prioritize risks.
 
 Checks ownership, stakeholders, date order and dependency timing to produce a kickoff risk checklist.
 
