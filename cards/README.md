@@ -1,5 +1,7 @@
 # Learning & Flashcard Synthesizer
 
+Turns due learning cards into a daily question-and-answer review.
+
 Surfaces due questions and answers from a saved card deck for a daily review.
 
 ## Run the example
