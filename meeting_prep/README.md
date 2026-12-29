@@ -1,6 +1,6 @@
 # Meeting Prep & Context Briefing
 
-Prepares five-bullet briefs for external meetings using correspondence, notes and news.
+Prepare a five-point brief before an external meeting using recent correspondence, notes and optional news. Review evidence coverage and suggested questions before the call.
 
 **Walk into the pilot review knowing what Maya requested and which decision is still open.** The agent looks ahead 30 minutes and prepares a five-bullet Markdown brief for each external meeting. Optional email delivery sends it to your own mailbox.
 
