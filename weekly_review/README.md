@@ -1,5 +1,7 @@
 # Weekly Review & Habit Coach
 
+Compares calendar time and completed milestones with quarterly goals.
+
 **Did this week move the quarter forward?** Compare the milestones you finished with the time you scheduled. A full calendar and a productive week can tell different stories.
 
 ## Friday walkthrough
