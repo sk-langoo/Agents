@@ -1,5 +1,7 @@
 # Second-Brain Auto-Linker
 
+Tags Markdown notes and links related ideas in source-preserving copies.
+
 **Find the earlier idea that belongs beside today's note.** The example turns two rough bullets about supplier delays into a linked note pointing to an older observation about assembly buffers.
 
 ## Try the example
