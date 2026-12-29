@@ -1,6 +1,6 @@
 # First-Draft Document & Deck Builder
 
-Builds a decision memo and slide talking points from a brief and supporting notes.
+Turn a brief and background documents into an editable decision memo and slide talking points. Trace claims to source matches and identify evidence gaps.
 
 **Start a decision memo and a presentation from the same evidence.** Give the builder a short outline and background documents. It produces two editable Markdown files with citations and visible research gaps.
 
