@@ -1,5 +1,7 @@
 # Decision Journal & Devil’s Advocate
 
+Records decisions, challenges assumptions and schedules a six-month outcome review.
+
 Records rationale, predictions and assumptions. Produces a counterquestion and a review date approximately six months later.
 
 ## Run the example
