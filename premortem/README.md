@@ -1,5 +1,7 @@
 # Project Pre-Mortem
 
+Checks project plans for missing owners, stakeholders and conflicting dependencies.
+
 Checks ownership, stakeholders, date order and dependency timing to produce a kickoff risk checklist.
 
 ## Run the example
