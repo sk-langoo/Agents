@@ -1,5 +1,7 @@
 # First-Draft Document & Deck Builder
 
+Builds a decision memo and slide talking points from a brief and supporting notes.
+
 **Start a decision memo and a presentation from the same evidence.** Give the builder a short outline and background documents. It produces two editable Markdown files with citations and visible research gaps.
 
 ## Try the pilot proposal
