@@ -1,5 +1,7 @@
 # Personal Life Admin & Renewal Negotiator
 
+Tracks renewal dates and prepares reminder calendars and vendor drafts.
+
 **Catch the notice period before the next charge.** Turn dated renewal messages into a review queue, calendar reminders and editable vendor requests. You decide whether to send anything.
 
 ## Run the sample
