@@ -1,0 +1,101 @@
+from decimal import Decimal
+from email.utils import parsedate_to_datetime
+from hashlib import sha256
+import re
+import sqlite3
+
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill
+from openpyxl.utils import get_column_letter
+from productivity import messages
+
+MONEY = r'(USD|EUR|GBP|\$|€|£)\s*(\d+(?:,\d{3})*(?:\.\d{2})?)(?![\d.,]\d)'
+CURRENCIES = {'$': 'USD', '€': 'EUR', '£': 'GBP'}
+
+
+def parse(msg, body):
+    subject = str(msg.get('Subject', ''))
+    text = subject + ' ' + body
+    if not re.search(r'receipt|invoice|purchase|charged|transaction|payment|subscription|refund|debit', text, re.I):
+        return
+    kind = 'Invoice' if 'invoice' in text.lower() else 'Refund' if 'refund' in text.lower() else 'Charge'
+    vendor = re.search(r'(?:merchant|vendor)\s*:\s*(.+?)(?=\s+(?:date|total|amount|currency|reference)\b|[;|]|$)', body, re.I)
+    name = vendor[1].strip() if vendor else str(msg.get('From', '')).split('<')[0].strip()
+    values = re.findall(r'\b(?:grand total|total|amount paid|amount|charged|payment of)\s*:?\s*' + MONEY, body, re.I)
+    values = values or re.findall(MONEY, body, re.I)
+    flags = []
+    currency, amount = '', ''
+    if len(values) == 1:
+        unit, number = values[0]
+        currency = CURRENCIES.get(unit, unit.upper())
+        amount = str(Decimal(number.replace(',', '')))
+    else:
+        flags.append('Check amount')
+    if not vendor:
+        flags.append('Verify vendor')
+    date = re.search(r'\b\d{4}-\d\d-\d\d\b', body)
+    try:
+        from datetime import date as day
+        when = day.fromisoformat(date[0]) if date else parsedate_to_datetime(msg['Date']).date()
+        if not date:
+            flags.append('Email date')
+    except (TypeError, ValueError, AttributeError):
+        when = ''
+        flags.append('Check date')
+    category = next((label for label, pattern in [
+        ('Subscriptions', 'subscription|recurring|renewal|monthly'),
+        ('Travel', 'hotel|airline|taxi|flight'), ('Meals', 'restaurant|cafe|lunch'),
+        ('Supplies', 'equipment|office|supplies')] if re.search(pattern, text, re.I)), 'Other')
+    key = sha256((msg.get('Message-ID') or str(msg)).encode()).hexdigest()
+    return key, str(when), name, kind, category, currency, amount, ', '.join(flags)
+
+
+def review(rows):
+    seen, prior = set(), {}
+    for key, when, name, kind, category, currency, amount, note in rows:
+        flags = [note] if note else []
+        if kind == 'Charge' and name and amount and when:
+            vendor = name.casefold(), currency
+            signature = vendor, when, Decimal(amount)
+            if signature in seen:
+                flags.append('Possible duplicate')
+            elif category == 'Subscriptions':
+                if vendor in prior and Decimal(amount) > prior[vendor]:
+                    flags.append('Increase from ' + str(prior[vendor]))
+                prior[vendor] = Decimal(amount)
+            seen.add(signature)
+        yield [when, name, kind, category, currency, float(amount) if amount else None,
+               ' · '.join(flags), key[:12]]
+
+
+def track(folder, now, demo):
+    with sqlite3.connect(folder / 'history.sqlite') as db:
+        db.execute('CREATE TABLE IF NOT EXISTS entries(id TEXT PRIMARY KEY, day, vendor, kind, category, currency, amount, note)')
+        for message, body in messages(folder):
+            row = parse(message, body)
+            if row:
+                db.execute('INSERT OR IGNORE INTO entries VALUES(?,?,?,?,?,?,?,?)', row)
+        rows = list(review(db.execute('SELECT * FROM entries ORDER BY day, id')))
+    book = Workbook()
+    book.remove(book.active)
+    for title in ('Review', 'Ledger'):
+        sheet = book.create_sheet(title)
+        sheet.append(['Date', 'Vendor', 'Type', 'Category', 'Currency', 'Amount', 'Review reason', 'Source ID'])
+        for row in rows:
+            if title == 'Review' and not row[6]:
+                continue
+            sheet.append(row)
+            for cell in sheet[sheet.max_row]:
+                if isinstance(cell.value, str):
+                    cell.data_type = 's'
+            sheet.cell(sheet.max_row, 6).number_format = '#,##0.00'
+        for index, width in enumerate([16, 32, 15, 21, 13, 16, 50, 19], 1):
+            sheet.column_dimensions[get_column_letter(index)].width = width
+            cell = sheet.cell(1, index)
+            cell.font = Font(bold=True, color='FFFFFF')
+            cell.fill = PatternFill('solid', fgColor='153854')
+        sheet.freeze_panes = 'C2'
+        sheet.auto_filter.ref = sheet.dimensions
+    temp = folder / 'ledger.tmp.xlsx'
+    book.save(temp)
+    temp.replace(folder / 'ledger.xlsx')

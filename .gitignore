@@ -16,3 +16,11 @@ backups/
 work/
 evals/results/
 *.inspect.ndjson
+
+# Personal productivity workspaces and generated files
+private/
+*.sqlite*
+*.xlsx
+meeting_prep/example/briefs/
+task_planner/example/plan.md
+task_planner/example/focus.ics
