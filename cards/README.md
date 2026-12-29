@@ -29,3 +29,9 @@ python3 -m unittest -v test_personal_agents
 ## Additional review controls
 
 Due cards are ordered by due date and capped with daily_limit (default 10). The report counts the full due queue.
+
+## Decision support
+
+The report proposes intervals and ease factors. Use [card_review.py](../card_review.py) to save grades to a new workspace with `--grade ID=0..5`.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

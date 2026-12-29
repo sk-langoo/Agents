@@ -29,3 +29,9 @@ python3 -m unittest -v test_personal_agents
 ## Additional review controls
 
 Eligible gifts are filtered for availability and budget, then ranked by recorded tags. Missing choices are flagged.
+
+## Decision support
+
+Optional occasion `interests` and gift `tags` rank available HTTPS options within budget. Verify current price and delivery.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

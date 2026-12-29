@@ -25,3 +25,5 @@ meeting_prep/example/briefs/
 task_planner/example/plan.md
 task_planner/example/focus.ics
 generated/
+
+task_planner/example/schedule-review.json

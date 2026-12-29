@@ -171,12 +171,20 @@ def main():
     parser.add_argument('--date', type=date.fromisoformat, default=date.today())
     parser.add_argument('--output', type=Path)
     parser.add_argument('--feedback', type=Path, help='JSON file of reviewed report lines to suppress')
+    parser.add_argument('--legacy-summary', action='store_true', help='Include the original short summary')
+    parser.add_argument('--insights-json', type=Path, help='Write structured decision support to this file')
     args = parser.parse_args()
-    rows = list(AGENTS[args.agent](json.loads(args.input.read_text()), args.date))
-    if args.feedback:
-        reviewed = set(json.loads(args.feedback.read_text()))
-        rows = [row for row in rows if row not in reviewed]
-    report = '# ' + args.agent.replace('_',' ').title() + '\n\n' + '\n'.join('- '+r for r in rows) + '\n'
+    data = json.loads(args.input.read_text())
+    from personal_planning import ANALYZERS, render
+    findings = ANALYZERS[args.agent](data, args.date)
+    reviewed = set(json.loads(args.feedback.read_text())) if args.feedback else set()
+    findings = [item for item in findings if item['subject'] not in reviewed]
+    report = '# ' + args.agent.replace('_',' ').title() + '\n\n' + render(findings)
+    if args.legacy_summary:
+        rows = [r for r in AGENTS[args.agent](data, args.date) if r not in reviewed]
+        report += '\n## Original summary\n\n' + '\n'.join('- ' + r for r in rows) + '\n'
+    if args.insights_json:
+        args.insights_json.write_text(json.dumps(findings, indent=2, ensure_ascii=False) + '\n')
     if args.output:
         args.output.write_text(report)
     else:

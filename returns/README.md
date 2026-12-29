@@ -29,3 +29,9 @@ python3 -m unittest -v test_personal_agents
 ## Additional review controls
 
 Warnings distinguish expired, due-today and upcoming return deadlines.
+
+## Decision support
+
+Optional `business_days`, `holidays` and `shipping_lead_days` support business-day deadlines and earlier handoff reminders. Confirm the retailer policy.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

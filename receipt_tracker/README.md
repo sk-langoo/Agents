@@ -43,3 +43,9 @@ Possible duplicates share vendor, date, currency and amount across separate char
 ## Additional review controls
 
 The workbook includes a Price trends sheet comparing successive subscription charges by vendor and currency.
+
+## Decision support
+
+The workbook includes a subscription analysis sheet with median historical baseline, change and review threshold, grouped by vendor and currency.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

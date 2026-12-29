@@ -28,3 +28,9 @@ The summary uses the opening points. Each section retrieves up to two paragraphs
 ## Additional review controls
 
 The memo now includes an evidence coverage section listing points without matching background vocabulary.
+
+## Decision support
+
+The evidence map records ranked source matches and flags unsupported points for review.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

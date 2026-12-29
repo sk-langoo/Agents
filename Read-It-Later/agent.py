@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 import socket
+import sys
 import time
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener, Request
@@ -17,6 +18,9 @@ from urllib.error import HTTPError
 
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
+
+# Shared analysis lives at the repository root for standalone execution.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 LIMIT = 8_000_000
 FORMATS = {'.pdf', '.html', '.htm', '.eml', '.txt', '.md', '.url'}
@@ -179,6 +183,8 @@ def brief(folder, projects, web=False, model=None):
             output.extend(map(quote, excerpts))
         if len(ranked) > 5:
             output.append('Additional matches — ' + ', '.join(k for k,_,_ in ranked[5:]))
+    from workflow_intelligence import reading, section
+    output.extend(section('Research coverage map', reading(documents, projects)))
     output.append('## Source index')
     for key, (source, lines) in documents.items():
         output.append('**' + key + '** ' + quote(source)[2:])

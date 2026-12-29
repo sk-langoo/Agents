@@ -43,3 +43,9 @@ The brief filename identifies the event UID and start time. Existing files suppr
 ## Additional review controls
 
 Questions found in matching notes and emails now inform the closing ask.
+
+## Decision support
+
+The brief includes evidence coverage and ranked contextual notes. Connected mail remains read-only except for the explicitly configured self-addressed SMTP delivery.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

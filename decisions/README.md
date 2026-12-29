@@ -29,3 +29,9 @@ python3 -m unittest -v test_personal_agents
 ## Additional review controls
 
 Optional alternatives and risks appear beside the assumption challenge. Record actual to include an outcome comparison at review.
+
+## Decision support
+
+Optional `confidence` (0–1) and boolean `outcome` produce a Brier score. Record alternatives, risks and disconfirming evidence for review.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

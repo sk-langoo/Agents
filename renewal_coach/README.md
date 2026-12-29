@@ -35,3 +35,9 @@ Vendor messages are drafts. Verify notice rules, local cutoff times, eligibility
 ## Additional review controls
 
 Past deadlines now appear in the verification queue for checking changed terms.
+
+## Decision support
+
+The renewal risk report orders notices by days remaining for review.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

@@ -29,3 +29,9 @@ python3 -m unittest -v test_personal_agents
 ## Additional review controls
 
 Carryovers respect tomorrow_minutes and priority. Tasks exceeding the budget remain in the backlog.
+
+## Decision support
+
+A bounded capacity optimizer selects the highest-value carryovers within `tomorrow_minutes`. Optional task `value` overrides priority-based value.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

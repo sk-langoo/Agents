@@ -37,3 +37,9 @@ Review and import transit.ics into a separate calendar. Replace it after schedul
 ## Additional review controls
 
 The itinerary flags overlapping transit holds for review.
+
+## Decision support
+
+The transit risk report identifies overlapping proposed holds and unresolved booking issues.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

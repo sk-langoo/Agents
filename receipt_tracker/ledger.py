@@ -3,6 +3,7 @@ from email.utils import parsedate_to_datetime
 from hashlib import sha256
 import re
 import sqlite3
+from contextlib import closing
 
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
@@ -69,7 +70,7 @@ def review(rows):
 
 
 def track(folder, now, demo):
-    with sqlite3.connect(folder / 'history.sqlite') as db:
+    with closing(sqlite3.connect(folder / 'history.sqlite')) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS entries(id TEXT PRIMARY KEY, day, vendor, kind, category, currency, amount, note)')
         for message, body in messages(folder):
             row = parse(message, body)
@@ -106,6 +107,16 @@ def track(folder, now, demo):
         trends.append([vendor, currency, float(before), float(after), float(delta)])
     for column in 'ABCDE':
         trends.column_dimensions[column].width = 22
+    from workflow_intelligence import spending
+    anomalies = book.create_sheet('Subscription analysis')
+    anomalies.append(['Vendor', 'Currency', 'Baseline', 'Latest', 'Change', 'Review'])
+    for item in spending(rows):
+        anomalies.append([item['vendor'], item['currency'], item['baseline'], item['latest'],
+                          item['delta'], 'Check price increase' if item['review'] else 'Within threshold'])
+    anomalies.freeze_panes = 'C2'
+    anomalies.auto_filter.ref = anomalies.dimensions
+    for col in 'ABCDEF':
+        anomalies.column_dimensions[col].width = 23
     temp = folder / 'ledger.tmp.xlsx'
     book.save(temp)
     temp.replace(folder / 'ledger.xlsx')

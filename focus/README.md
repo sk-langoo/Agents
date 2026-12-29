@@ -29,3 +29,9 @@ python3 -m unittest -v test_personal_agents
 ## Additional review controls
 
 Focus intervals are checked for reversed times and overlaps before you use the proposed status.
+
+## Decision support
+
+Overlapping focus intervals are merged. The report separates urgent messages from queued suggestions and shows the proposed escalation channel.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

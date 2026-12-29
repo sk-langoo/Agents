@@ -30,6 +30,45 @@ How much recovery time should we leave in the production plan?
 
 > Planners tested a shorter production run to preserve the next downtime window.
 
+## Research coverage map
+
+```json
+{
+  "projects": {
+    "Supplier reliability": {
+      "sources": {
+        "S1": [
+          "delivery window",
+          "lead time",
+          "supplier"
+        ],
+        "S2": [
+          "supplier"
+        ]
+      },
+      "uncovered": []
+    },
+    "Factory capacity": {
+      "sources": {
+        "S2": [
+          "buffer",
+          "downtime",
+          "maintenance"
+        ]
+      },
+      "uncovered": []
+    }
+  },
+  "cross_project_sources": {
+    "S2": [
+      "Supplier reliability",
+      "Factory capacity"
+    ]
+  },
+  "note": "Keyword coverage is a research lead. Check excerpts for relevance."
+}
+```
+
 ## Source index
 
 **S1** field-notes.txt

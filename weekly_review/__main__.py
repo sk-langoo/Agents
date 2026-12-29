@@ -50,6 +50,10 @@ def review(root, now, demo):
         ideas.append('Review the largest unassigned calendar block and decide whether to keep it.')
     ideas += ['Choose one milestone to finish by Wednesday.', 'Reserve a distraction-free block for the next milestone.', 'Record one obstacle each evening.']
     lines += ['## Three changes for next week'] + [f'{i}. {v}' for i, v in enumerate(ideas[:3], 1)]
+    from workflow_intelligence import goals_review
+    from json import dumps
+    analysis = goals_review(goals, totals, done, quarter, now.date())
+    save(root, 'goal-trajectory.json', dumps(analysis, indent=2) + '\n')
     save(root, 'review.md', '\n\n'.join(lines) + '\n')
 
 

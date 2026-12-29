@@ -28,6 +28,9 @@ def organize(root, now, demo):
             output.append(f'- [[{path[:-3]}]] · {", ".join(terms[:4])}\n  > {excerpt[:170]}')
         save(root, key, '\n\n'.join(output) + '\n')
         index.append(f'- [[generated/{key[:-3]}]] {tags}')
+    from workflow_intelligence import note_map
+    import json
+    save(root, 'link-audit.json', json.dumps(note_map(records), indent=2) + '\n')
     save(root, 'index.md', '\n'.join(index) + '\n')
 
 

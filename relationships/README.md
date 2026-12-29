@@ -29,3 +29,9 @@ python3 -m unittest -v test_personal_agents
 ## Additional review controls
 
 Outreach is ranked by contact gap, upcoming milestones and optional importance.
+
+## Decision support
+
+Optional `cadence_days`, `importance` and `do_not_contact` control outreach ranking and exclusions.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

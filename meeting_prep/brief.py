@@ -101,6 +101,10 @@ def prepare(folder, now, demo):
             rows[-1] = 'Ask — ' + ' / '.join(questions)
         body = '# ' + ' '.join(str(event.get('summary', 'Meeting')).split()) + f' · {start:%H:%M %Z}\n\n'
         body += ''.join('- ' + ' '.join(row.split()) + '\n' for row in rows)
+        from workflow_intelligence import meeting
+        analysis = meeting(history, notes, external)
+        import json
+        body += '\n## Evidence coverage\n\n```json\n' + json.dumps(analysis, indent=2) + '\n```\n'
         if not demo and os.getenv('SMTP_HOST'):
             send(body)
         path.write_text(body)

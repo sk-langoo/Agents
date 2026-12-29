@@ -29,3 +29,9 @@ Source notes remain untouched. Removed inputs drop out of the index, though thei
 ## Additional review controls
 
 The linked copies flag notes whose generated tags have no shared vocabulary elsewhere in the vault.
+
+## Decision support
+
+The generated link audit records ranked note links and identifies notes with no incoming links.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

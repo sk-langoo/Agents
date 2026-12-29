@@ -32,3 +32,9 @@ The seven-day window includes today through the current time and six prior local
 ## Additional review controls
 
 The review shows signed hours above or below each goal’s weekly plan.
+
+## Decision support
+
+The generated goal trajectory compares completed milestones with expected quarter-to-date pace.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

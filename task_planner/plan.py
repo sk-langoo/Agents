@@ -51,39 +51,47 @@ def schedule(folder, now, demo):
     cal.add('version', '2.0')
     report = ['# Focus plan', '', 'Times in ' + str(zone), '']
     tasks = dict.fromkeys(t.strip() for t in capture(folder) if t.strip())
-    from review_tools import effort_budget
-    ranked = [dict(text=t, priority=classify(t)[0], minutes=classify(t)[2]) for t in tasks]
-    budget = int(__import__('os').getenv('FOCUS_MINUTES', '240'))
-    selected, deferred, remaining = effort_budget(ranked, budget)
-    report.append(f'Daily focus budget: {budget} min · {remaining} min unallocated in selection')
-    for row in deferred:
-        report.append(f"- **Backlog** · daily budget · {row['minutes']} min — {row['text']}")
-    for task in [r['text'] for r in selected]:
+    import json
+    import os
+    from focus_scheduler import allocate
+    ranked = []
+    for task in tasks:
         priority, group, minutes = classify(task)
-        length = timedelta(minutes=minutes)
-        slot = 'Backlog'
-        for i in range(7):
-            day = now.date() + timedelta(days=i)
-            if group == 'Someday' or day.weekday() >= 5 or minutes > 480:
-                continue
-            start = datetime.combine(day, time(9), zone)
-            stop = start + timedelta(hours=8)
-            while start + length <= stop:
-                end = start + length
-                if start >= now and all(end <= a or start >= b for a, b in busy):
-                    busy.append((start, end))
-                    slot = f'{start:%a %d %b %H:%M}–{end:%H:%M}'
-                    event = Event()
-                    event.add('summary', task)
-                    event.add('uid', sha256(task.encode()).hexdigest() + '@focus.local')
-                    event.add('dtstamp', now)
-                    event.add('dtstart', start)
-                    event.add('dtend', end)
-                    cal.add_component(event)
-                    break
-                start += timedelta(minutes=15)
-            if slot != 'Backlog':
-                break
+        ranked.append(dict(text=task, priority=priority, group=group, minutes=minutes))
+    budget = int(os.getenv('FOCUS_MINUTES', '240'))
+    settings = folder / 'planning.json'
+    config = json.loads(settings.read_text()) if settings.exists() else {}
+    placed, rejected = allocate(ranked, busy, now, budget, config)
+    report.append(f'Daily focus budget: {budget} min')
+    for row in sorted(ranked, key=lambda r:(r['priority'], r['text'])):
+        task, group, minutes = row['text'], row['group'], row['minutes']
+        if task in placed:
+            start, end = placed[task]
+            slot = f'{start:%a %d %b %H:%M}–{end:%H:%M}'
+            event = Event()
+            event.add('summary', task)
+            event.add('uid', sha256(task.encode()).hexdigest() + '@focus.local')
+            event.add('dtstamp', now)
+            event.add('dtstart', start)
+            event.add('dtend', end)
+            cal.add_component(event)
+        else:
+            slot = 'Backlog · ' + rejected[task]
         report.append(f'- **{slot}** · {group} · {minutes} min — {task}')
+    from datetime import date
+    late = {}
+    for task, (_, end) in placed.items():
+        match = re.search(r'\b20\d\d-\d\d-\d\d\b', task)
+        if match:
+            try:
+                if end.date() > date.fromisoformat(match[0]):
+                    late[task] = match[0]
+            except ValueError:
+                pass
+    review = json.dumps(dict(proposed={k: [a.isoformat(), b.isoformat()] for k,(a,b) in placed.items()},
+                             backlog=rejected, scheduled_after_due_date=late), indent=2) + '\n'
+    (folder / 'schedule-review.json').write_text(review)
+    from workflow_intelligence import task_risk, section
+    report.extend(section('Deadline review', task_risk(tasks, now, budget)))
     (folder / 'plan.md').write_text('\n'.join(report) + '\n')
     (folder / 'focus.ics').write_bytes(cal.to_ical())

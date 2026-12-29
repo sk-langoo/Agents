@@ -29,3 +29,9 @@ python3 -m unittest -v test_personal_agents
 ## Additional review controls
 
 Dependency cycles are detected alongside missing owners, stakeholders and date conflicts.
+
+## Decision support
+
+Dependency analysis computes earliest finish, delay and float. Cycles and missing dependencies are reported before scheduling.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

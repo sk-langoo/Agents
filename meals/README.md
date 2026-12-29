@@ -29,3 +29,9 @@ python3 -m unittest -v test_personal_agents
 ## Additional review controls
 
 The planner penalizes immediate recipe repetition while consuming pantry quantities and aggregating purchases.
+
+## Decision support
+
+Add `exclude_ingredients` to exclude recipes. A bounded seven-day search balances pantry consumption, missing ingredients and repetition. Check dietary suitability yourself.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

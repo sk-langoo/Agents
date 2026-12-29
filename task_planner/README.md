@@ -37,3 +37,9 @@ Save messages as UTF-8 .txt files. Separate tasks with newlines, punctuation or 
 ## Additional review controls
 
 FOCUS_MINUTES sets the daily selection budget (default 240). Deferred tasks remain in the backlog.
+
+## Decision support
+
+An optional workspace `planning.json` supplies working hours and exact-text dependencies. Proposals respect daily focus capacity and calendar conflicts. See `schedule-review.json` for backlog reasons.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

@@ -29,3 +29,9 @@ python3 -m unittest -v test_personal_agents
 ## Additional review controls
 
 Optional failure fields add exception instructions at the relevant step.
+
+## Decision support
+
+Optional step IDs, `depends` and `minutes` enable dependency ordering, cycle detection and delegation readiness checks.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

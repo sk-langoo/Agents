@@ -61,3 +61,9 @@ Use a trusted personal folder. Files and web responses are limited to 8 MB each.
 ## Additional review controls
 
 The brief lists project keywords with no matching source as research gaps.
+
+## Decision support
+
+The research coverage map shows source coverage, cross-project reuse and missing keywords. These are leads for human review.
+
+See [shared workflow documentation](../PRODUCTIVITY.md) for verification and output details.

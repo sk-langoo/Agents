@@ -73,7 +73,7 @@ def plan(root, now, demo):
                 info = status(name, day, config.get('flights', {}), demo)
             except Exception:
                 info = None
-            if info and info['state'] in ('cancelled', 'canceled'):
+            if info and str(info['state']).lower() in ('cancelled', 'canceled'):
                 issues.append(ref + ' — flight cancelled')
                 continue
             detail = ' · status unavailable' if not info else ' · ' + info['state']
@@ -96,6 +96,8 @@ def plan(root, now, demo):
     for a,b in time_conflicts(intervals):
         issues.append(f'Transit overlap · {a} and {b}')
     lines = ['# Itinerary', *[v for _, v in sorted(timeline)], '## Packing', *sorted(pack), '## Check manually', *issues]
+    from workflow_intelligence import travel_risk
+    save(root, 'transit-risk.json', json.dumps(travel_risk(holds, issues), indent=2) + '\n')
     save(root, 'trip.md', '\n\n'.join(lines) + '\n')
     save(root, 'transit.ics', calendar(holds))
 

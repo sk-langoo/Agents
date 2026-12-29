@@ -59,6 +59,9 @@ def coach(root, now, demo):
             'lease': 'Please share renewal terms and the required notice period before I decide.',
         }.get(kind, 'Can you offer a lower renewal rate or remove optional charges? Please quote the full cost before any change.')
         drafts.append((due, f'## {label} · {title}\n\nReminder date {alert}\n\nHello {name},\n\nI am writing about {ref} with a listed date of {due}. {request}'))
+    from workflow_intelligence import renewal_risk
+    import json
+    save(root, 'renewal-risk.json', json.dumps(renewal_risk(reminders, now.date()), indent=2) + '\n')
     save(root, 'review.md', '\n\n'.join(['# Renewal review', *[s for _, s in sorted(drafts)], '## Verify dates', *issues]) + '\n')
     save(root, 'reminders.ics', calendar(reminders))
 

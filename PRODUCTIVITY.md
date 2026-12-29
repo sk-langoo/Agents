@@ -48,3 +48,45 @@ python -m renewal_coach renewal_coach/example --at 2027-01-08T17:00:00+00:00
 For personal runs, build a separate workspace under private/ using the example layout. Replace fictional inputs before connecting accounts. Keep edits outside generated/ because each run can replace output files. Run with --watch 300 for five-minute polling. Weekly review watches only on Fridays from 17:00 local time. All agents also support one-shot execution. The calendar exports are snapshots. Review them before importing into a separate calendar and replace old holds when bookings change. No agent in this group sends mail or writes to an external calendar.
 
 [Weekly review](weekly_review/) · [Notes](second_brain/) · [Drafts](first_draft/) · [Travel](travel_concierge/) · [Renewals](renewal_coach/)
+
+## Decision support and review outputs
+
+The local agents now produce structured review evidence alongside their existing outputs. Scores and proposals are deterministic and require human review. They do not authorize external actions.
+
+| Workflow | New review output |
+|---|---|
+| Read-It-Later | Cross-project source coverage and missing search terms |
+| Meeting prep | Evidence coverage and ranked contextual notes in the brief |
+| Task planner | Dependency-aware seven-day proposals and backlog reasons in `schedule-review.json` |
+| Receipt tracker | Subscription baseline, change and review threshold in the workbook |
+| Weekly review | `generated/goal-trajectory.json` with quarter-to-date pace |
+| Second brain | `generated/link-audit.json` with ranked links and orphan notes |
+| First draft | `generated/evidence-map.json` with source matches and gaps |
+| Travel | `generated/transit-risk.json` with overlapping transit holds |
+| Renewal coach | `generated/renewal-risk.json` ordered by notice proximity |
+
+### Task scheduling
+
+Set `FOCUS_MINUTES` to the daily maximum (default 240). An optional `planning.json` in the workspace can specify `start` and `end` as local HH:MM, and `dependencies` as a mapping of exact task text to lists of prerequisite task texts. The scheduler respects calendar conflicts, weekday working hours, daily capacity and dependency order. It reports infeasible work. ISO dates in task text are surfaced for review, and are not hard deadlines.
+
+### Personal planning
+
+The ten JSON-based agents produce advisory Markdown by default. Add `--insights-json PATH` for machine-readable findings, `--legacy-summary` for the original summary, or `--feedback PATH` with a JSON list of subject names to suppress reviewed findings. See each folder for examples.
+
+Review a card and save a new workspace without overwriting the source.
+
+~~~sh
+python3 card_review.py cards/example.json /tmp/cards-reviewed.json --grade 1=4 --date 2027-01-01
+python3 cards/run.py /tmp/cards-reviewed.json --date 2027-01-03
+~~~
+
+The planning engine supports optional contact cadence and do-not-contact flags, decision confidence and outcomes, meal ingredient exclusions, SOP dependency IDs, gift interests, card grades, business-day return windows, project dependency float and shutdown task value. Example inputs remain usable without these fields.
+
+### Verification
+
+~~~sh
+python -m unittest -v test_productivity test_fieldwork test_personal_agents test_review_tools test_integration_contracts test_advanced_workflows
+python -m unittest discover -s Read-It-Later -v
+~~~
+
+GitHub Actions runs these checks on Python 3.11 and 3.12. Calendar and rebate checks run separately. Public weather smoke checks contact Open-Meteo. Private account connections still require your own configuration and separate verification.
