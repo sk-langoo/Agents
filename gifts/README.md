@@ -1,6 +1,6 @@
 # Gift & Occasion Concierge
 
-Matches upcoming occasions with saved gift ideas within budget.
+Rank saved gift options against occasion dates, budgets and interests. Review shortlisted links and price headroom before purchasing.
 
 Finds occasions within 21 days and filters recorded gift ideas by budget, including their supplied purchase links.
 
