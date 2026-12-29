@@ -1,5 +1,7 @@
 # Relationship & Network Nurturer
 
+Flags relationship gaps and upcoming milestones with personalized check-in drafts.
+
 Flags 60-day gaps and upcoming milestones using recorded contact history. Drafts a personal check-in for review.
 
 ## Run the example
