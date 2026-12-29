@@ -1,6 +1,6 @@
 # Travel & Logistics Concierge
 
-Combines booking emails into an itinerary with transit holds and weather-based packing.
+Combine booking emails into a chronological itinerary with transit holds and packing guidance. Surface overlapping transfers, cancellations and unresolved booking details.
 
 **One timeline for the flight, hotel and dinner.** The example trip has a 35-minute departure delay and a rainy Boston forecast. The original airport departure buffer stays in place because a delay can shrink.
 
