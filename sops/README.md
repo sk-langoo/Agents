@@ -1,6 +1,6 @@
 # Personal SOP Builder
 
-Turns ordered task steps into procedures with owners and verification checks.
+Convert task steps into a delegation-ready procedure. Order dependencies, detect cycles and identify missing owners or acceptance checks.
 
 Converts ordered checklist steps into an operating procedure with owners and verification checks.
 
