@@ -1,5 +1,7 @@
 # Travel & Logistics Concierge
 
+Combines booking emails into an itinerary with transit holds and weather-based packing.
+
 **One timeline for the flight, hotel and dinner.** The example trip has a 35-minute departure delay and a rainy Boston forecast. The original airport departure buffer stays in place because a delay can shrink.
 
 ## Reproduce the trip
