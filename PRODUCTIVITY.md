@@ -2,7 +2,7 @@
 
 [Meeting prep](meeting_prep/) · [Task planner](task_planner/) · [Receipt tracker](receipt_tracker/)
 
-Use Python 3.11 or newer. Run all commands from the repository root. The three agents share [calendar and mailbox readers](productivity.py). Each example has its own fictional workspace. No model, calendar account or email login is needed to try the included text examples.
+Use Python 3.11 or newer. Run all commands from the repository root. These agents share [calendar and mailbox readers](productivity.py). Each example has its own fictional workspace. No model, calendar account or email login is needed to try the included text examples.
 
 ```sh
 git clone https://github.com/sk-langoo/Agents.git
@@ -10,7 +10,7 @@ cd Agents
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-productivity.txt
-python -m unittest -v test_productivity
+python -m unittest -v test_productivity test_fieldwork
 ```
 
 ## Connect only what you need
@@ -32,3 +32,19 @@ The mailbox reader opens a single folder read-only and fetches the last 200 mess
 ## Privacy and operating limits
 
 The default examples are local. Connected runs contact the configured providers. Treat exported calendar feeds, transcripts, mail, SQLite files and generated reports as private. Use trusted feeds and protect your workspace with local access controls. The private/ directory is ignored by Git. Review generated Markdown before opening links. Avoid running multiple writers against one workspace. The agents use explicit rules so a reviewer can trace each decision. They do not require paid inference.
+
+## Five more workflows
+
+Run from the repository root after setup. These examples use UTC and fictional January 2027 records. Open the generated/ subfolder inside each example to inspect the result.
+
+~~~sh
+python -m weekly_review weekly_review/example --at 2027-01-08T17:00:00+00:00
+python -m second_brain second_brain/example
+python -m first_draft first_draft/example
+python -m travel_concierge travel_concierge/example
+python -m renewal_coach renewal_coach/example --at 2027-01-08T17:00:00+00:00
+~~~
+
+For personal runs, build a separate workspace under private/ using the example layout. Replace fictional inputs before connecting accounts. Keep edits outside generated/ because each run can replace output files. Run with --watch 300 for five-minute polling. Weekly review watches only on Fridays from 17:00 local time. All agents also support one-shot execution. The calendar exports are snapshots. Review them before importing into a separate calendar and replace old holds when bookings change. No agent in this group sends mail or writes to an external calendar.
+
+[Weekly review](weekly_review/) · [Notes](second_brain/) · [Drafts](first_draft/) · [Travel](travel_concierge/) · [Renewals](renewal_coach/)

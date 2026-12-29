@@ -1,4 +1,4 @@
-"""Shared read-only inputs and polling for the three productivity agents."""
+"""Shared read-only inputs and polling for the productivity agents."""
 import argparse
 import imaplib
 import os

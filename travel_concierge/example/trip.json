@@ -1,0 +1,5 @@
+{
+  "transit": {"flight": 150, "hotel": 45, "restaurant": 20},
+  "flights": {"XX123/2027-01-10": {"state": "scheduled", "delay": 35}},
+  "weather": {"Boston/2027-01-10": [2, 8]}
+}

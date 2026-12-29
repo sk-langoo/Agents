@@ -1,0 +1,4 @@
+{
+  "Pilot": {"keywords":["pilot"],"target":6,"hours":4,"next":"Reserve Tuesday morning for acceptance tests."},
+  "Research": {"keywords":["interview"],"target":12,"hours":2,"next":"Book two customer interviews."}
+}
